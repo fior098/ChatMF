@@ -1,0 +1,123 @@
+syntax = "proto3";
+
+package auth;
+
+option csharp_namespace = "Api.Grpc";
+
+service AuthService {
+  rpc IssueToken (IssueTokenRequest) returns (IssueTokenResponse);
+  rpc ValidateToken (ValidateTokenRequest) returns (ValidateTokenResponse);
+  rpc RevokeToken (RevokeTokenRequest) returns (RevokeTokenResponse);
+
+  rpc Register (RegisterRequest) returns (RegisterResponse);
+
+  rpc Authorize (AuthorizeRequest) returns (AuthorizeResponse);
+  rpc Token (TokenRequest) returns (TokenResponse);
+  rpc RefreshToken (RefreshTokenRequest) returns (RefreshTokenResponse);
+
+  rpc UserInfo (UserInfoRequest) returns (UserInfoResponse);
+}
+
+message IssueTokenRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message IssueTokenResponse {
+  bool success = 1;
+  string token = 2;
+  int64 expires_at_unix = 3;
+  string error = 4;
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  bool valid = 1;
+  string user_id = 2;
+  string username = 3;
+}
+
+message RevokeTokenRequest {
+  string token = 1;
+}
+
+message RevokeTokenResponse {
+  bool success = 1;
+}
+
+message RegisterRequest {
+  string username = 1;
+  string password = 2;
+  string email = 3;
+}
+
+message RegisterResponse {
+  bool success = 1;
+  string user_id = 2;
+  string error = 3;
+}
+
+message AuthorizeRequest {
+  string client_id = 1;
+  string redirect_uri = 2;
+  string scope = 3;
+  string state = 4;
+  string code_challenge = 5;
+  string code_challenge_method = 6;  
+  string username = 7;
+  string password = 8;
+}
+
+message AuthorizeResponse {
+  bool success = 1;
+  string code = 2;
+  string redirect_uri = 3;
+  string state = 4;
+  string error = 5;
+}
+
+message TokenRequest {
+  string grant_type = 1;
+  string code = 2;
+  string redirect_uri = 3;
+  string client_id = 4;
+  string client_secret = 5;
+  string refresh_token = 6;
+  string code_verifier = 7;
+}
+
+message TokenResponse {
+  bool success = 1;
+  string access_token = 2;
+  string token_type = 3;
+  int32 expires_in = 4;
+  string refresh_token = 5;
+  string scope = 6;
+  string error = 7;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+  string client_id = 2;
+  string client_secret = 3;
+}
+
+message RefreshTokenResponse {
+  bool success = 1;
+  string access_token = 2;
+  string token_type = 3;
+  int32 expires_in = 4;
+  string refresh_token = 5;
+  string error = 6;
+}
+
+message UserInfoRequest {}
+
+message UserInfoResponse {
+  string sub = 1;
+  string username = 2;
+  string email = 3;
+}
